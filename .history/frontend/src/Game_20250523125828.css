@@ -1,0 +1,18 @@
+.slider-container {
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    display: flex;
+    width: 100%;
+}
+
+.slide {
+    scroll-snap-align: start;
+    flex: 0 0 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    background-color: #ccc;
+    border: 1px solid #333;
+}
