@@ -19,7 +19,7 @@ const GameCarousel = ({ games, onSelectGame }) => {
 
   useEffect(() => {
     resetInterval(); // Start interval on mount
-
+    
     return () => clearInterval(intervalRef.current);
   }, [games.length]);
 
@@ -190,6 +190,35 @@ const App = () => {
   // State to track the currently selected game, initially null (shows homepage)
   const [selectedGame, setSelectedGame] = useState(null);
   const [showHero, setShowHero] = useState(true);
+  const [username, setUsername] = useState('');
+  const [timeLeft, setTimeLeft] = useState(window.SESSION_TIME_LEFT || 0);
+
+  useEffect(() => {
+    // Pull username from global variable injected by Django
+    if (window.REACT_USERNAME) {
+      setUsername(window.REACT_USERNAME);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (username === "Guest" || !username) {
+      // Don't start countdown if username is "Guest" or empty
+      return;
+    }
+
+    const countdown = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(countdown);
+          window.location.reload();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(countdown);
+  }, [username]);
 
   // Array of available games, each with an id, name, and component type
   const games = [
@@ -199,6 +228,8 @@ const App = () => {
     { id: 'airhockey', name: 'Air Hockey', component: <AirHockey />, icon: 'static/images/pages/airhockey-colour.jpg' },
     // More games will be added here in the future
   ];
+
+  
 
   // eslint-disable-next-line no-unused-vars
   const selectedGameData = selectedGame && games.find((game) => game.id === selectedGame);
@@ -238,6 +269,12 @@ const App = () => {
 
       <header></header>
 
+      {(timeLeft <= 10 && timeLeft > 0) && (
+        <div style={{position: "absolute", top: 0, right: "50%", transform: "translate(50%, 0%)", borderRadius: "0 0 500% 500%", backgroundColor: 'white', justifyContent: "center", alignItems: "center", padding: "1em", zIndex: 10, width: "10em", height: "10em", textAlign: "center"}}>
+          <p style={{ color: "black" , fontWeight: "bold", fontSize: "1.25em"}}>You Still There?<br/><h2 style={{color: "black" , fontWeight: "bold", fontSize: "2em"}}>{timeLeft}</h2></p>
+        </div>
+      )}
+      
       {/* Navigation bar */}
       <nav style={{
         display: 'flex',
