@@ -83,3 +83,7 @@ DATABASES = {
 # Added: Static files configuration
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+SESSION_COOKIE_AGE = 30 # Session cookie age in seconds (10 minutes)
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True # Expire session when browser is closed
+SESSION_SAVE_EVERY_REQUEST = True
