@@ -21,6 +21,5 @@ from django.views.generic import TemplateView
 # Added: URL patterns for admin and root to serve index.html
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', TemplateView.as_view(template_name='index.html'), name='home'),  # Added name='home' for redirect
-    path('auth/', include('cv_games_app.urls')),  
+    path('', include('cv_games_app.urls')),  
 ]
