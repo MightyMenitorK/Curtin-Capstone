@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Users
+import time
 
 def signup(request):
     if request.method == 'POST':
@@ -31,6 +32,8 @@ def signin(request):
             user = Users.objects.get(username=username)
             if user.password_hash == password:
                 request.session['user_id'] = user.user_id
+                request.session['username'] = user.username 
+                request.session['login_time'] = int(time.time())
                 return redirect('home')
             else:
                 messages.error(request, 'Invalid password')
@@ -39,6 +42,18 @@ def signin(request):
             messages.error(request, 'Username does not exist')
             return render(request, 'cv_games_app/signin.html')
     return render(request, 'cv_games_app/signin.html')
+
+def home(request):
+    username = request.session.get('username')
+    login_time = request.session.get('login_time')
+    now = int(time.time())
+    time_left = 0
+    if login_time:
+        elapsed = now - login_time
+        time_left = max(0, 30 - elapsed)
+    if not username:
+        username = 'Guest'
+    return render(request, 'index.html', {'username': username, 'time_left': time_left})
 
 def signout(request):
     request.session.flush()
