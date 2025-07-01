@@ -323,6 +323,7 @@ const App = () => {
             />
           </a>
         </div>
+        {(username == 'Guest') ? (
         <div style={{ display: 'flex', gap: '0.8vw' }}>
           <a href="http://localhost:8000/auth/login/" style={{ textDecoration: 'none' }}>
             <button className="hanken-grotesk-bold back-button">Log In</button>
@@ -331,6 +332,11 @@ const App = () => {
             <button className="hanken-grotesk-bold back-button">Sign Up</button>
           </a>
         </div>
+        ) : (
+          <div style={{backgroundColor: light, borderRadius: "100%", width: "3em", height: "3em", display: "flex", alignItems: "center", justifyContent: "center", color: dark, fontSize: "1.5em", fontWeight: "0.75em"}}>
+            {window.REACT_USERNAME.charAt(0).toUpperCase()}
+          </div>
+        )}
       </nav>
 
       {showHero && (
